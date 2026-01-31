@@ -1,27 +1,33 @@
 import flet as ft
+from crud import get_product
 
 def main(page:ft.Page):
     page.title = "title"
-    input1 = ft.TextField(
-        label = '1'
+    table = ft.DataTable(
+        columns = [
+            ft.DataColumn(ft.Text('id')),
+            ft.DataColumn(ft.Text('name')),
+            ft.DataColumn(ft.Text('price'))
+        ],
+        rows = []
     )
-    input2 = ft.TextField(
-        label = '2'
-    )
-    row = ft.Row(
-        [
-            input1,
-            input2
-        ]
-    )
-    result = ft.Text('вывод')
-    def sum(_):
-        result.value = str(int(input1.value) + int(input2.value))
+    def load_products():
+        table.rows.clear()
+        for product in get_product():
+            table.rows.append(
+                ft.DataRow(
+                    cells=[
+                        ft.DataCell(ft.Text(product.id)),
+                        ft.DataCell(ft.Text(product.name)),
+                        ft.DataCell(ft.Text(product.price))
+                    ]
+                )
+            )
+        page.update()
+
     page.add(
-        ft.Text("Калькулятор"),
-        result,
-        row,
-        ft.Button('сложить', on_click=sum)
+        table
     )
+    load_products()
 
 ft.run(main)
