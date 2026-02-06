@@ -1,4 +1,5 @@
 import flet as ft
+
 from crud import get_user_by_name
 
 def login(page:ft.Page):
@@ -15,12 +16,30 @@ def login(page:ft.Page):
                 page.go('/home')
         except Exception as ex:
             print(ex)
+
+    column = ft.Column(
+        controls = [
+            input1,
+            input2,
+            ft.Button(ft.Text('login'), on_click=login_click)
+        ],
+        expand = True,
+        alignment = ft.MainAxisAlignment.CENTER,
+        horizontal_alignment = ft.CrossAxisAlignment.CENTER,
+        spacing = 20
+    )
+    container = ft.Container(
+        content=(
+            column
+        ),
+        alignment=ft.Alignment.CENTER,
+        expand=True
+    )
+
     return ft.View(
         route = '/',
         controls = [
             ft.AppBar(title = ft.Text('login')),
-            input1,
-            input2,
-            ft.Button(ft.Text('login'), on_click = login_click)
+            container
         ]
     )
