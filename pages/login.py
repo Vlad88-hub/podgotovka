@@ -3,12 +3,15 @@ import flet as ft
 from crud import get_user_by_name
 
 def login(page:ft.Page):
+
     input1 = ft.TextField(
         label = 'name'
     )
     input2 = ft.TextField(
         label = 'password'
     )
+
+
     def login_click(_):
         try:
             user = get_user_by_name(input1.value)
@@ -16,6 +19,7 @@ def login(page:ft.Page):
                 page.go('/home')
         except Exception as ex:
             print(ex)
+
 
     column = ft.Column(
         controls = [
@@ -28,6 +32,8 @@ def login(page:ft.Page):
         horizontal_alignment = ft.CrossAxisAlignment.CENTER,
         spacing = 20
     )
+
+
     container = ft.Container(
         content=(
             column
